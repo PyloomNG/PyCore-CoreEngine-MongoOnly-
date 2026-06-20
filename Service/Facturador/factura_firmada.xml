@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<factura id="comprobante" version="1.1.0">
+  <infoTributaria>
+    <ambiente>1</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>EMPRESA EJEMPLO SA</razonSocial>
+    <nombreComercial>COMERCIAL EJEMPLO</nombreComercial>
+    <ruc>1234567890001</ruc>
+    <claveAcceso>2706202501123456789000110010010000000012508606314</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>001</ptoEmi>
+    <secuencial>000000001</secuencial>
+    <dirMatriz>AV. PRINCIPAL 123, QUITO</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>27/06/2025</fechaEmision>
+    <dirEstablecimiento>AV. PRINCIPAL 123, QUITO</dirEstablecimiento>
+    <obligadoContabilidad>SI</obligadoContabilidad>
+    <tipoIdentificacionComprador>04</tipoIdentificacionComprador>
+    <razonSocialComprador>CLIENTE EJEMPLO SA</razonSocialComprador>
+    <identificacionComprador>0987654321001</identificacionComprador>
+    <totalSinImpuestos>100.00</totalSinImpuestos>
+    <totalDescuento>0.00</totalDescuento>
+    <importeTotal>112.00</importeTotal>
+    <moneda>DOLAR</moneda>
+    <totalConImpuestos>
+      <totalImpuesto>
+        <codigo>2</codigo>
+        <codigoPorcentaje>2</codigoPorcentaje>
+        <baseImponible>100.00</baseImponible>
+        <valor>12.00</valor>
+      </totalImpuesto>
+    </totalConImpuestos>
+    <pagos>
+      <pago>
+        <formaPago>01</formaPago>
+        <total>112.00</total>
+      </pago>
+    </pagos>
+  </infoFactura>
+  <detalles>
+    <detalle>
+      <codigoPrincipal>PROD001</codigoPrincipal>
+      <descripcion>PRODUCTO DE EJEMPLO</descripcion>
+      <cantidad>1.00</cantidad>
+      <precioUnitario>100.00</precioUnitario>
+      <descuento>0.00</descuento>
+      <precioTotalSinImpuesto>100.00</precioTotalSinImpuesto>
+      <impuestos>
+        <impuesto>
+          <codigo>2</codigo>
+          <codigoPorcentaje>2</codigoPorcentaje>
+          <tarifa>12.00</tarifa>
+          <baseImponible>100.00</baseImponible>
+          <valor>12.00</valor>
+        </impuesto>
+      </impuestos>
+    </detalle>
+  </detalles>
+  <infoAdicional>
+    <campoAdicional nombre="Email">cliente@ejemplo.com</campoAdicional>
+    <campoAdicional nombre="Teléfono">022222222</campoAdicional>
+  </infoAdicional>
+  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xades="http://uri.etsi.org/01903/v1.3.2#">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+      <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+      <ds:Reference URI="">
+        <ds:Transforms>
+          <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+        </ds:Transforms>
+        <ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+        <ds:DigestValue>CgUlAWJJcfwwBcz0ZmNj+QpPzn/QW9ahJhoOo4cuZ9s=</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>a7UXKuy+6TPUf+olJw22ybpwp6DJSg1uQD9Gh5hB0rYG3/iQpDEKI6bVAEEJThy+LzTKRad7aXzk4t/snxE/214D2+32t42Ajh9vMpTAyEgPhLb9i8GEfWO1PIarlyLxGVfsmumJ2voNJy1IYpm9OEd2kKys5B+j5iYU0X5ldWjC3UoEsBFYZDaLLmR0rVa6gKQnc3l/HQy/HA+pLV47vl+ABIeChTAfLkXWsyM6sRf5+AEynzsW7YmwrW7RocZrI1S4xCO8jwEBpUrafLJierMSWUu1mAOAi731WeyTg7+2tiSTJF5G6z1clswDFqWssx+Ls1hjDO9Ojn99/xOg/Q==</ds:SignatureValue>
+    <ds:KeyInfo>
+      <ds:X509Data>
+        <ds:X509Certificate>MIIMFDCCCfygAwIBAgIEabFDfTANBgkqhkiG9w0BAQsFADCBmTELMAkGA1UEBhMCRUMxHTAbBgNVBAoMFFNFQ1VSSVRZIERBVEEgUy5BLiAyMTAwLgYDVQQLDCdFTlRJREFEIERFIENFUlRJRklDQUNJT04gREUgSU5GT1JNQUNJT04xOTA3BgNVBAMMMEFVVE9SSURBRCBERSBDRVJUSUZJQ0FDSU9OIFNVQkNBLTIgU0VDVVJJVFkgREFUQTAeFw0yNTAxMjIyMjIxMTVaFw0yNjAxMjIyMjIxMTVaMIGtMSswKQYDVQQDDCJBTkRFUlNPTiBQQVRSSUNJTyBBUkVWQUxPIFZJTExBTFRBMSAwHgYDVQQFExcxMTA1MTc5ODIyLTIyMDEyNTE3MzEwOTEwMC4GA1UECwwnRU5USURBRCBERSBDRVJUSUZJQ0FDSU9OIERFIElORk9STUFDSU9OMR0wGwYDVQQKDBRTRUNVUklUWSBEQVRBIFMuQS4gMjELMAkGA1UEBhMCRUMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCuRgeWRBztc0pujspNxK6twoyFOi3AIUlOr36ba+1SVMpgMv1k0a/L0GS5enU21qTvY0Bb5iAwAnNbLRgtCb4MqCd9jnr5AOVxCqRYaKmJxNM4j6FSxjCEzjKJzbX2CE2m/1xM+xYyBaXi8I88oIfRHiE995PXmEFQtIzAf7Gakv4I9Gi/6A7KmI3oOvw4k8CrXR5W4iush2lbeXWjLgbzXGYhxsaMktc+OkxzfNzk7tXxekLeRjF9EkWfFk2GvTPj39S8oBkizhcrFXWDTe20uO6NARdVJhXTHd99LVIXGF0Qsx5Z3ZDuT35P5qjTLH6FY45LLvXqxeLD416GKMyfAgMBAAGjggdMMIIHSDAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFIy6yhFXeCWAHWsKS1W/ja5i3b2PMFkGCCsGAQUFBwEBBE0wSzBJBggrBgEFBQcwAYY9aHR0cDovL29jc3Bndy5zZWN1cml0eWRhdGEubmV0LmVjL2VqYmNhL3B1YmxpY3dlYi9zdGF0dXMvb2NzcDCBzwYDVR0uBIHHMIHEMIHBoIG+oIG7hoG4bGRhcDovL2xkYXBzZGNhMi5zZWN1cml0eWRhdGEubmV0LmVjL0NOPUFVVE9SSURBRCBERSBDRVJUSUZJQ0FDSU9OIFNVQkNBLTIgU0VDVVJJVFkgREFUQSxPVT1FTlRJREFEIERFIENFUlRJRklDQUNJT04gREUgSU5GT1JNQUNJT04sTz1TRUNVUklUWSBEQVRBIFMuQS4gMixDPUVDP2RlbHRhUmV2b2NhdGlvbkxpc3Q/YmFzZTAfBgNVHREEGDAWgRRhbmQuYXJlMTAwQGdtYWlsLmNvbTCCAQYGA1UdIASB/jCB+zBaBgorBgEEAYKmcgIHMEwwSgYIKwYBBQUHAgIwPh48AEMAZQByAHQAaQBmAGkAYwBhAGQAbwAgAGQAZQAgAFAAZQByAHMAbwBuAGEAIABOAGEAdAB1AHIAYQBsMIGcBgorBgEEAYKmcgIBMIGNMIGKBggrBgEFBQcCARZ+aHR0cHM6Ly93d3cuc2VjdXJpdHlkYXRhLm5ldC5lYy93cC1jb250ZW50L2Rvd25sb2Fkcy9Ob3JtYXRpdmFzL1BfZGVfQ2VydGlmaWNhZG9zL1BvbGl0aWNhcyBkZSBDZXJ0aWZpY2FkbyBQZXJzb25hIE5hdHVyYWwucGRmMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDBDCCAqIGA1UdHwSCApkwggKVMIHloEGgP4Y9aHR0cDovL29jc3Bndy5zZWN1cml0eWRhdGEubmV0LmVjL2VqYmNhL3B1YmxpY3dlYi9zdGF0dXMvb2NzcKKBn6SBnDCBmTE5MDcGA1UEAwwwQVVUT1JJREFEIERFIENFUlRJRklDQUNJT04gU1VCQ0EtMiBTRUNVUklUWSBEQVRBMTAwLgYDVQQLDCdFTlRJREFEIERFIENFUlRJRklDQUNJT04gREUgSU5GT1JNQUNJT04xHTAbBgNVBAoMFFNFQ1VSSVRZIERBVEEgUy5BLiAyMQswCQYDVQQGEwJFQzCBx6CBxKCBwYaBvmxkYXA6Ly9sZGFwc2RjYTIuc2VjdXJpdHlkYXRhLm5ldC5lYy9DTj1BVVRPUklEQUQgREUgQ0VSVElGSUNBQ0lPTiBTVUJDQS0yIFNFQ1VSSVRZIERBVEEsT1U9RU5USURBRCBERSBDRVJUSUZJQ0FDSU9OIERFIElORk9STUFDSU9OLE89U0VDVVJJVFkgREFUQSBTLkEuIDIsQz1FQz9jZXJ0aWZpY2F0ZVJldm9jYXRpb25MaXN0P2Jhc2UwgeCggd2ggdqGgddodHRwczovL3BvcnRhbC1vcGVyYWRvcjIuc2VjdXJpdHlkYXRhLm5ldC5lYy9lamJjYS9wdWJsaWN3ZWIvd2ViZGlzdC9jZXJ0ZGlzdD9jbWQ9Y3JsJmlzc3Vlcj1DTj1BVVRPUklEQUQgREUgQ0VSVElGSUNBQ0lPTiBTVUJDQS0yIFNFQ1VSSVRZIERBVEEsT1U9RU5USURBRCBERSBDRVJUSUZJQ0FDSU9OIERFIElORk9STUFDSU9OLE89U0VDVVJJVFkgREFUQSBTLkEuIDIsQz1FQzAdBgNVHQ4EFgQUByFA5gMtlSugoMtgFVKo5IdKWpgwKwYDVR0QBCQwIoAPMjAyNTAxMjIyMjIxMTVagQ8yMDI2MDEyMjIyMjExNVowCwYDVR0PBAQDAgXgMBoGCisGAQQBgqZyAwEEDAwKMTEwNTE3OTgyMjAVBgorBgEEAYKmcgMJBAcMBVNVQ1JFMBEGCisGAQQBgqZyAyIEAwwBLjBDBgorBgEEAYKmcgMHBDUMM1BFRFJPIFZJQ1RPUiBGQUxDT05JIFNOIFkgQVYgTUFOVUVMIENBUlJJT04gUElOWkFOTzAhBgorBgEEAYKmcgMCBBMMEUFOREVSU09OIFBBVFJJQ0lPMB8GCisGAQQBgqZyAyAEEQwPMDE4MDAxMDAwMDA4NTA3MBEGCisGAQQBgqZyAyMEAwwBLjATBgorBgEEAYKmcgMhBAUMA1BGWDAXBgorBgEEAYKmcgMMBAkMB0VDVUFET1IwFwYKKwYBBAGCpnIDAwQJDAdBUkVWQUxPMBoGCisGAQQBgqZyAx4EDAwKRVNUVURJQU5URTAdBgorBgEEAYKmcgMLBA8MDTExMDUxNzk4MjIwMDEwEQYKKwYBBAGCpnIDHQQDDAEuMBgGCisGAQQBgqZyAwQECgwIVklMTEFMVEEwEAYKKwYBBAGCpnIDCAQCDAAwDQYJKoZIhvcNAQELBQADggIBAAA/Kns6hDgjHIG4t3rsLIeQCuSGO28uV3wsu31qHbYbrvi3FmKDhOshmtRhgc+lpLY1UTkihYQ/FFmpm9E/yDGsUEjh5hDUp/cfgeLdWBNd2qUBEdXCq8VqTvxPtNx22EPiQD9aarYUmy+xfOXC2gjjDYqohlbZ6xOA2PHw59140G2W43agXUaw9Q3+/en8L4wj4LIZARYyGOqBq0JOKQR7SKdfdij81MVKGjgG7HiiW+NGcnbFrEuv/hIsHr56DtepoRXmGPSQg5a4y0Q4664iIOob3jyBA0C4n6TYzDUbf0vrqgUC4mJot8Ik1Ra2NvY0oFjZi+HNQfm8jOv9UPhTUPrEzeynGU5odaqOxOkB21d3EJeSD5GQYnvJByU1hrjn7k1sRY2MK76LUwbZe/8e4X0ifd/3C/Y4LR30+P13uiPLSdeOGapcW99eQKXbqK/88wady0FYIJPHiSszYHsT96TbBrgEQSzjJA6x98qP+ibWoK1F9ZykZ6kU7m22k131dNFjtx02q8rwKBxQtC6FAz0Bb38ZztjIRkMUQjxs6iCMhp4oM5+nn3YAMHKy2ZS+s5FGj0XFznOJpOdqV9daxLB0Go5iOzgDp8hipgj/dDk9WyxaGJG9ezx496qtQRgk3pRTr099jtnIcslOo9eGnNVwkAce4Yr7ghYBsjm4</ds:X509Certificate>
+      </ds:X509Data>
+    </ds:KeyInfo>
+  </ds:Signature>
+</factura>
