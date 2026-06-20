@@ -1,0 +1,59 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Local artifacts
+uploads/*
+!uploads/.gitkeep
+*.bak
+*.tmp
+
+# Coverage / test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Vendored upstream projects and large model weights — pulled
+# separately when needed, never committed (would bloat the repo).
+Service/Agentes/whisper.cpp/
+Service/Agentes/TinyLlama-1.1B-Chat-v1.0/
+*.gguf
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# Cryptographic material — never commit real certificates or keys
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
