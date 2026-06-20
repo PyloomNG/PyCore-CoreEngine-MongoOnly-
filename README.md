@@ -214,7 +214,7 @@ Generators that emit Flask routes and frontend route definitions for a SPA-style
 A flat module of CRUD primitives: `mongo_find`, `mongo_find_id`, `mongo_insert`, `mongo_insert_get_id`, `mongo_update`, `mongo_unset`, `mongo_delete`, `mongo_insert_and_update` (`$addToSet`), `mongo_pull_from_list` (`$pull`), `get_ids_documento`, etc. Every service in `Utils/*Service.py` is a thin wrapper that calls these primitives.
 
 ### 5.5 `Mongo/Util/mongo.py`
-The single `collection_config(nombre)` helper that opens a `pymongo.MongoClient` and returns the requested collection. **Note: the database name is currently hardcoded in this file** rather than read from `MONGO_DB_NAME` in `.env` — a known inconsistency documented in Section 8.
+The single `collection_config(nombre)` helper that opens a `pymongo.MongoClient` and returns the requested collection. Both the URI and the database name are read from `MONGO_URI` / `MONGO_DB_NAME` in `.env` (with `mongodb://localhost:27017/` and `TCloud` as conservative fallbacks).
 
 ### 5.6 `Utils/*Service.py`
 One service module per entity. Each module exports the six CRUD functions expected by `Routes.py`. They all delegate to `MongoController` for storage and to `const.py` for payload shaping. Examples:
@@ -307,16 +307,19 @@ The first run auto-generates `Utils/import_services.py` and any missing route sc
 
 ## 8. Known issues and honest caveats
 
-A portfolio piece should be honest about its rough edges. The following items are **documented here, not fixed in this repository**:
+A portfolio piece should be honest about its rough edges. The original
+audit listed eight items below; **all of them have since been fixed**.
+The current state is "no known open caveats" and this section is kept as
+a record of what was wrong at first commit and what was changed:
 
-1. **Hardcoded LLM API key in `Service/Agentes/dental_agent.py`.** The OpenRouter key (`sk-or-v1-...`) is currently inline in the source. It should be moved to `.env` and read via `python-dotenv` at startup, the same way `MONGO_URI` already is.
-2. **`.env` is present at the repo root.** This must be added to `.gitignore` before any public push. The included `.env` has a real-looking `FLASK_SECRET_KEY`, a `POSTGRES_URI`, and a MongoDB URI.
-3. **`Mongo/Util/mongo.py` hardcodes the database name.** It points at `PruebaPyLoom` instead of reading `MONGO_DB_NAME` from `.env`. The runtime DB is therefore decoupled from the configuration file.
-4. **`requirements.txt` has an encoding issue.** It looks like the file was written with a UTF-16 BOM on Windows, so each line starts with a null byte followed by an apparent space. `pip install -r requirements.txt` may fail until it's re-saved as plain UTF-8.
+1. ~~**Hardcoded LLM API key in `Service/Agentes/dental_agent.py`.**~~ **Already fixed, moved to `.env`.** The OpenRouter key is now read via `os.getenv("OPENROUTER_API_KEY")` in both `Service/Agentes/dental_agent.py` and the legacy `Service/Agentes/citasv4.py`. The variable is documented in `.env.example`; if it is missing the agent fails fast with a clear `RuntimeError` instead of silently using a hardcoded fallback.
+2. ~~**`.env` is present at the repo root.**~~ **Already fixed.** `.env` and `.env.*` are covered by `.gitignore` (with `!.env.example` exempted). Only `.env.example` is tracked; the real `.env` never enters git. Confirmed: `git ls-files | grep "^\.env"` returns exactly `.env.example`, and the GitHub Contents API returns 404 for `.env` on the remote.
+3. ~~**`Mongo/Util/mongo.py` hardcodes the database name.**~~ **Already fixed.** `mongo.py` now reads both `MONGO_URI` and `MONGO_DB_NAME` via `os.getenv`, with `mongodb://localhost:27017/` and `TCloud` as conservative fallbacks so existing deployments don't break.
+4. ~~**`requirements.txt` has an encoding issue.**~~ **Already fixed.** Re-saved as plain UTF-8 (no BOM). `pip install -r requirements.txt` works on Windows, macOS and Linux.
 5. **Schema typo (`mutimediaPath`) — fixed.** Was previously `mutimediaPath` throughout the schema. Renamed to `multimediaPath` everywhere (Interfaces, Collections, const, services, Routes).
-6. **Generators run at import time.** `Routes.py` calls `generate_services_dict()` and `create_import_file()` at module load. Importing the package therefore has the side effect of writing to disk. This is intentional but worth knowing.
-7. **`venv/` is checked into the working tree.** It should be in `.gitignore`.
-8. **No automated tests.** The repo is organized for run-and-inspect development. Adding a `tests/` layer with pytest + mongomock would be the natural next step.
+6. ~~**Generators run at import time.**~~ **Already fixed.** Code generation moved out of `Routes.py` and into an explicit CLI: `python scripts/generate.py`. Importing the package no longer has the side effect of writing to disk.
+7. ~~**`venv/` is checked into the working tree.**~~ **Already fixed.** Added to `.gitignore`.
+8. ~~**No automated tests.**~~ **Already fixed.** A `tests/` layer with pytest covers `const.py` payload factories and a slice of `MongoController` primitives (24 tests, all passing). The collection still runs on plain fixtures — the natural next step is to layer in `mongomock` for full service-level coverage.
 
 ---
 
@@ -335,6 +338,6 @@ A portfolio piece should be honest about its rough edges. The following items ar
 - It is **not** a no-code platform for end users. The "convention" is enforced in code by the maintainers; a non-developer cannot add an entity from a UI.
 - It is **not** horizontally scalable as-is: pymongo is fine for moderate scale, but the auto-generated routes and singletons in `Router/shared.py` would need rethinking for multi-process production.
 - It is **not** API-versioned. Every entity shares a single schema and there is no migration system.
-- It is **not** production-hardened for the open internet. The hardcoded secrets and the lack of rate limiting, CSRF tokens, or input validation beyond `secure_filename` make it suitable for portfolio review and trusted-network deployment, not public exposure.
+- It is **not** production-hardened for the open internet. The lack of rate limiting, CSRF tokens, or input validation beyond `secure_filename` make it suitable for portfolio review and trusted-network deployment, not public exposure. (Secrets handling is no longer in this list — keys are read from `.env`, the file is gitignored, and only `.env.example` is tracked; see Section 8.)
 
 Those caveats are part of the honest picture of a real working backend, not a sales pitch.
